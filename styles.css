@@ -1,0 +1,20 @@
+/* Estilos personalizados para Multiverso X: fondos, transiciones y animaciones */
+body {
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+
+/* Animación para las barras de poder */
+@keyframes power-bar-fill {
+    from { width: 0; }
+    to { width: var(--power-width); }
+}
+
+.power-bar-fill-animation {
+    animation: power-bar-fill 0.8s ease-out forwards;
+}
+
+/* Transparencia para el Logo con fondo negro */
+.logo-blend {
+    mix-blend-mode: screen;
+}

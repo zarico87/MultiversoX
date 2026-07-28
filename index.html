@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiverso X | Directorio de Superhéroes</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/jpeg" href="img/favicon.jpeg">
+    
+    <!-- Tailwind CSS CDN con configuración de tema y modo oscuro -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'neon-fuchsia': '#ff00ff',
+                        'neon-green': '#00ff00',
+                        'deep-black': '#000000',
+                        'dark-gray': '#111111'
+                    },
+                    boxShadow: {
+                        'neon-fuchsia': '0 0 10px #ff00ff, 0 0 20px #ff00ff',
+                        'neon-green': '0 0 10px #00ff00, 0 0 20px #00ff00',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Enlace al archivo de estilos CSS externo -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-[#878382] dark:bg-deep-black text-white font-sans antialiased transition-colors duration-300">
+
+
+    <!-- Sección de Autenticación -->
+    <section id="authSection" class="min-h-screen flex flex-col items-center justify-center p-4 z-50 relative">
+        <div class="bg-dark-gray/80 p-8 rounded-3xl border-2 border-neon-fuchsia shadow-neon-fuchsia w-full max-w-md backdrop-blur-md relative overflow-hidden">
+            <!-- Logo con mix-blend-mode -->
+            <div class="flex justify-center mb-6">
+                <img src="img/logoXhorizontal.jpeg" alt="Logo Multiverso X" class="w-60 logo-blend" onerror="this.style.display='none';">
+            </div>
+            
+            <h2 id="authTitle" class="text-3xl font-black text-center text-neon-green mb-6 tracking-tighter">Acceso Multiversal</h2>
+            
+            <!-- Mensaje de Error -->
+            <div id="authErrorMsg" class="hidden bg-neon-fuchsia/20 border border-neon-fuchsia text-white p-3 rounded-xl mb-4 text-sm text-center"></div>
+
+            <!-- Formulario -->
+            <form id="authForm" class="flex flex-col gap-4">
+                <div id="nameGroup" class="hidden">
+                    <label for="authName" class="block text-sm font-semibold text-neon-green mb-1.5">Nombre de Héroe/Villano</label>
+                    <input type="text" id="authName" class="w-full bg-deep-black text-white p-3 rounded-xl border border-neon-green focus:border-neon-fuchsia focus:ring-1 focus:ring-neon-fuchsia outline-none transition-all placeholder:text-dark-gray/80" placeholder="Ej. Bruce Wayne">
+                </div>
+                
+                <div>
+                    <label for="authEmail" class="block text-sm font-semibold text-neon-green mb-1.5">Correo Multiversal</label>
+                    <input type="email" id="authEmail" required class="w-full bg-deep-black text-white p-3 rounded-xl border border-neon-green focus:border-neon-fuchsia focus:ring-1 focus:ring-neon-fuchsia outline-none transition-all placeholder:text-dark-gray/80" placeholder="bruce@waynecorp.com">
+                </div>
+                
+                <div>
+                    <label for="authPassword" class="block text-sm font-semibold text-neon-green mb-1.5">Contraseña (Códice Secreto)</label>
+                    <input type="password" id="authPassword" required class="w-full bg-deep-black text-white p-3 rounded-xl border border-neon-green focus:border-neon-fuchsia focus:ring-1 focus:ring-neon-fuchsia outline-none transition-all placeholder:text-dark-gray/80" placeholder="••••••••">
+                </div>
+
+                <div id="charGroup" class="hidden">
+                    <label for="authFavoriteChar" class="block text-sm font-semibold text-neon-green mb-1.5">Personaje Favorito</label>
+                    <input type="text" id="authFavoriteChar" class="w-full bg-deep-black text-white p-3 rounded-xl border border-neon-green focus:border-neon-fuchsia focus:ring-1 focus:ring-neon-fuchsia outline-none transition-all placeholder:text-dark-gray/80" placeholder="Ej. Batman">
+                </div>
+
+                <button type="submit" id="authSubmitBtn" class="mt-4 w-full bg-deep-black hover:bg-neon-fuchsia text-white font-bold py-3 px-4 rounded-xl border border-neon-fuchsia shadow-none hover:shadow-neon-fuchsia transition-all duration-300">Entrar al Multiverso</button>
+            </form>
+
+            <div class="mt-6 text-center">
+                <p class="text-white/70 text-sm">
+                    <span id="authToggleText">¿No tienes acceso?</span> 
+                    <button id="authToggleBtn" type="button" class="text-neon-green hover:text-neon-fuchsia font-bold underline transition-colors">Regístrate</button>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contenedor Principal (Oculto hasta iniciar sesión) -->
+    <div id="appContent" class="hidden flex-col min-h-screen">
+    
+    <!-- Header Semántico -->
+    <header class="sticky top-0 z-50 bg-dark-gray/90 backdrop-blur-sm border-b-2 border-neon-fuchsia p-4">
+        <div class="container mx-auto flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3">
+                <!-- SVG Logo: 'X' de energía con degradado fucsia-verde -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 100 100">
+                    <defs>
+                        <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#ff00ff;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#00ff00;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <path d="M10 10 L90 90 M90 10 L10 90" stroke="url(#logoGradient)" stroke-width="15" stroke-linecap="round"/>
+                    <circle cx="50" cy="50" r="10" fill="white" />
+                </svg>
+                <h1 class="text-4xl font-extrabold tracking-tighter text-neon-fuchsia dark:text-neon-fuchsia hidden sm:block">Multiverso <span class="text-neon-green">X</span></h1>
+            </a>
+            
+            <div class="flex items-center gap-4">
+                <!-- Info de Usuario -->
+                <div id="userInfo" class="hidden md:flex flex-col text-right">
+                    <span id="headerUserName" class="text-neon-green font-bold text-sm">Héroe</span>
+                    <span id="headerUserChar" class="text-white/50 text-xs italic">Favorito: Ninguno</span>
+                </div>
+                
+                <!-- Botón de Cerrar Sesión -->
+                <button id="logoutBtn" aria-label="Cerrar Sesión" class="px-4 py-2 rounded-xl bg-deep-black hover:bg-neon-fuchsia transition-all duration-300 group border border-neon-fuchsia hover:shadow-neon-fuchsia text-neon-fuchsia hover:text-white text-sm font-bold">
+                    Salir
+                </button>
+
+                <!-- Botón de Modo Oscuro -->
+                <button id="themeToggleBtn" aria-label="Cambiar tema de color" class="p-2.5 rounded-full bg-deep-black hover:bg-neon-green transition-all duration-300 group shadow-neon-green border border-neon-green hover:border-neon-green">
+                    <!-- Icono de Luna (Modo Claro) -->
+                    <svg id="moonIcon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-neon-green group-hover:text-white hidden">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+                    </svg>
+                    <!-- Icono de Sol (Modo Oscuro) -->
+                    <svg id="sunIcon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-neon-green group-hover:text-white">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 21v-2.25m-6.364-.386l1.591-1.591M3 12h2.25m.386-6.364l1.591 1.591M12 18.75a6.75 6.75 0 100-13.5 6.75 6.75 0 000 13.5z" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="container mx-auto p-4 flex-grow">
+        <!-- Sección de Controles (Búsqueda, Filtros, Orden) -->
+        <section aria-label="Controles de filtrado y orden" class="bg-dark-gray p-6 rounded-3xl border border-neon-green my-8 shadow-neon-green">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
+                <!-- Barra de Búsqueda -->
+                <div class="lg:col-span-2">
+                    <label for="searchInput" class="block text-sm font-semibold text-neon-green mb-1.5">Buscar Héroe</label>
+                    <input type="text" id="searchInput" placeholder="Ej. Batman, Spider-Man..." class="w-full bg-deep-black text-white p-3.5 rounded-xl border border-neon-green focus:border-neon-fuchsia focus:ring-1 focus:ring-neon-fuchsia outline-none transition-all placeholder:text-dark-gray/80">
+                </div>
+                <!-- Filtro de Editorial -->
+                <div>
+                    <label for="publisherFilter" class="block text-sm font-semibold text-neon-green mb-1.5">Editorial</label>
+                    <select id="publisherFilter" class="w-full bg-deep-black text-white p-3.5 rounded-xl border border-neon-green focus:border-neon-fuchsia focus:ring-1 focus:ring-neon-fuchsia outline-none transition-all">
+                        <option value="">Todas</option>
+                    </select>
+                </div>
+                <!-- Filtro de Alineación -->
+                <div>
+                    <label for="alignmentFilter" class="block text-sm font-semibold text-neon-green mb-1.5">Bando</label>
+                    <select id="alignmentFilter" class="w-full bg-deep-black text-white p-3.5 rounded-xl border border-neon-green focus:border-neon-fuchsia focus:ring-1 focus:ring-neon-fuchsia outline-none transition-all">
+                        <option value="">Todos</option>
+                        <option value="good">Bueno</option>
+                        <option value="bad">Malvado</option>
+                        <option value="neutral">Neutral</option>
+                    </select>
+                </div>
+                <!-- Orden Alfabético -->
+                <div>
+                    <label for="sortOrder" class="block text-sm font-semibold text-neon-green mb-1.5">Orden A-Z</label>
+                    <select id="sortOrder" class="w-full bg-deep-black text-white p-3.5 rounded-xl border border-neon-green focus:border-neon-fuchsia focus:ring-1 focus:ring-neon-fuchsia outline-none transition-all">
+                        <option value="asc">Ascendente</option>
+                        <option value="desc">Descendente</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Resultados -->
+        <section aria-label="Resultados de la búsqueda" class="my-8">
+            <div class="flex items-center justify-between mb-6">
+                <p id="resultsCounter" class="text-xl text-white">Cargando Multiverso...</p>
+            </div>
+
+            <!-- Loader / Spinner -->
+            <div id="loadingSpinner" class="hidden flex flex-col items-center justify-center gap-6 py-24">
+                <div class="animate-spin rounded-full h-16 w-16 border-b-4 border-l-4 border-neon-fuchsia shadow-neon-fuchsia"></div>
+                <p class="text-neon-fuchsia text-2xl font-black">Conectando con la Red Neuronal X...</p>
+            </div>
+
+            <!-- Estado Vacío (Sin resultados) -->
+            <div id="emptyState" class="hidden flex flex-col items-center justify-center text-center gap-6 py-20 bg-dark-gray rounded-3xl border-2 border-dashed border-dark-gray shadow-none text-white/50">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1" stroke="currentColor" class="w-24 h-24 text-dark-gray/60">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.182 15.182a4.5 4.5 0 01-6.364 0M21 12a9 9 0 11-18 0 9 9 0 0118 0zM9.75 9.75c0 .414-.168.75-.375.75S9 10.164 9 9.75 9.168 9 9.375 9s.375.336.375.75zm-.375 0h.008v.015h-.008V9.75zm5.625 0c0 .414-.168.75-.375.75s-.375-.336-.375-.75.168-.75.375-.75.375.336.375.75zm-.375 0h.008v.015h-.008V9.75z" />
+                </svg>
+                <h3 class="text-3xl font-black text-white/70">No se detectaron Entidades Multiversales</h3>
+                <p class="text-lg max-w-lg">Parece que tu búsqueda no coincide con ninguna entidad en nuestros registros. Intenta ajustar la frecuencia de búsqueda o los filtros de realidad.</p>
+            </div>
+
+            <!-- Grilla de Héroes -->
+            <div id="superheroesGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+                <!-- Las tarjetas de héroes se colocarán aquí por JavaScript -->
+            </div>
+        </section>
+
+        <!-- Sección de Paginación Semántica -->
+        <nav aria-label="Paginación del Multiverso" id="paginationNav" class="my-12 py-6 bg-dark-gray rounded-3xl border border-neon-fuchsia shadow-neon-fuchsia">
+            <div class="flex flex-col md:flex-row items-center justify-center gap-6">
+                <!-- Botones de Navegación -->
+                <div class="flex items-center gap-3">
+                    <button id="firstPageBtn" aria-label="Primera página" class="p-3 rounded-xl bg-deep-black hover:bg-neon-fuchsia transition-all border border-neon-fuchsia disabled:opacity-30 disabled:pointer-events-none group shadow-none hover:shadow-neon-fuchsia">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-neon-fuchsia group-hover:text-white">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M18.75 19.5l-7.5-7.5 7.5-7.5m-6 15L5.25 12l7.5-7.5" />
+                        </svg>
+                    </button>
+                    <button id="prevPageBtn" aria-label="Página anterior" class="p-3 rounded-xl bg-deep-black hover:bg-neon-fuchsia transition-all border border-neon-fuchsia disabled:opacity-30 disabled:pointer-events-none group shadow-none hover:shadow-neon-fuchsia">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-neon-fuchsia group-hover:text-white">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+                        </svg>
+                    </button>
+                    <button id="nextPageBtn" aria-label="Página siguiente" class="p-3 rounded-xl bg-deep-black hover:bg-neon-green transition-all border border-neon-green disabled:opacity-30 disabled:pointer-events-none group shadow-none hover:shadow-neon-green">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-neon-green group-hover:text-white">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                        </svg>
+                    </button>
+                    <button id="lastPageBtn" aria-label="Última página" class="p-3 rounded-xl bg-deep-black hover:bg-neon-green transition-all border border-neon-green disabled:opacity-30 disabled:pointer-events-none group shadow-none hover:shadow-neon-green">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-neon-green group-hover:text-white">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 4.5l7.5 7.5-7.5 7.5m6-15L17.25 12l-7.5 7.5" />
+                        </svg>
+                    </button>
+                </div>
+                <!-- Información de Página y Salto Directo -->
+                <div class="flex items-center gap-4 text-white">
+                    <span class="text-xl font-medium">Realidad <span id="currentPageSpan" class="text-neon-fuchsia font-bold"></span> de <span id="totalPagesSpan" class="text-neon-green font-bold"></span></span>
+                    <label for="pageJumpInput" class="block text-sm font-semibold text-white/70">Saltar a:</label>
+                    <input type="number" id="pageJumpInput" min="1" class="w-20 bg-deep-black text-white p-3.5 rounded-xl border border-neon-green focus:border-neon-fuchsia focus:ring-1 focus:ring-neon-fuchsia outline-none transition-all placeholder:text-dark-gray/80 text-center font-bold">
+                </div>
+            </div>
+        </nav>
+    </main>
+
+    <!-- Footer Semántico -->
+    <footer class="bg-dark-gray p-6 border-t-2 border-neon-green">
+        <div class="container mx-auto flex flex-col md:flex-row items-center justify-between text-center md:text-left gap-4">
+            <div class="flex items-center gap-3">
+                <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 100 100">
+                    <path d="M10 10 L90 90 M90 10 L10 90" stroke="url(#logoGradient)" stroke-width="15" stroke-linecap="round"/>
+                </svg>
+                <p class="text-sm">&copy; 2026 Zadikdesign.Todos los derechos interdimensionales reservados.</p>
+            </div>
+            <p class="text-xs text-white/50">Datos obtenidos de la <a href="https://akabab.github.io/superhero-api/" target="_blank" rel="noopener noreferrer" class="text-neon-fuchsia hover:text-neon-green underline">SuperHero API</a>.</p>
+        </div>
+    </footer>
+
+    <!-- Modal (Dialog) Semántico de Detalles -->
+    <dialog id="superheroModal" class="p-0 bg-transparent backdrop:bg-deep-black/90 backdrop:backdrop-blur-sm backdrop:pointer-events-auto w-full h-full max-w-full max-h-full">
+        <!-- Contenido del modal se inyectará aquí -->
+    </dialog>
+    </div> <!-- /#appContent -->
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="api.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
